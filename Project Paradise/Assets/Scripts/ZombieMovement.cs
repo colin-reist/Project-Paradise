@@ -19,9 +19,13 @@ public class ZombieMovement : MonoBehaviour
 
     // Update is called once per frame
     void FixedUpdate() {
-        playerIsRight = playerToFollow.transform.position.x >= transform.position.x;
+        float playerXPosition = playerToFollow.transform.position.x; 
+        playerIsRight = playerXPosition >= transform.position.x;
         _isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-        float currentSpeed = moveSpeed;
+        float currentSpeed = playerIsRight ? moveSpeed : -moveSpeed;
+        if (Math.Abs(playerXPosition - transform.position.x) <= 1) {
+            currentSpeed = 0;
+        }
         _rb.linearVelocity = new Vector2(currentSpeed, _rb.linearVelocity.y);
     }
 }
